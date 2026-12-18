@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Digital Identity Service API",
-    "version": "1.71.1"
+    "version": "1.72.0"
   },
   "servers": [
     {
@@ -94,7 +94,7 @@
             }
           },
           "400": {
-            "description": "Bad request\n\nPossible error codes:\n - INVALID_ID\n - INVALID_REQUEST_BODY",
+            "description": "Bad request\n\nPossible error codes:\n - INVALID_ID\n - INVALID_REQUEST_BODY\n - NOT_ENOUGH_DATA: the customer has none of the data trust evaluation needs. Upload at least one of a document classification, a selfie, a liveness record, video injection data, a document chip challenge or document chip data first.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1220,6 +1220,46 @@
               }
             }
           },
+          "409": {
+            "description": "Conflict\n\nPossible error codes:\n - CONFLICT: document chip data has already been uploaded for this customer. Create the challenge before uploading document chip data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request\n\nPossible error codes:\n - INVALID_ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found\n\nPossible error codes:\n - NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error\n\nPossible error codes:\n - UNEXPECTED_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "403": {
             "description": "Forbidden"
           },
@@ -1405,6 +1445,16 @@
               }
             }
           },
+          "503": {
+            "description": "Service Unavailable\n\nPossible error codes:\n - UNEXPECTED_ERROR: palm processing is temporarily unavailable. The request can be sent again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "403": {
             "description": "Forbidden"
           },
@@ -1488,6 +1538,16 @@
               }
             }
           },
+          "503": {
+            "description": "Service Unavailable\n\nPossible error codes:\n - UNEXPECTED_ERROR: palm processing is temporarily unavailable. The request can be sent again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "403": {
             "description": "Forbidden"
           },
@@ -1552,6 +1612,16 @@
           },
           "500": {
             "description": "Internal Server Error\n\nPossible error codes:\n - UNEXPECTED_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable\n\nPossible error codes:\n - UNEXPECTED_ERROR: palm processing is temporarily unavailable. The request can be sent again later.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1626,6 +1696,16 @@
           },
           "500": {
             "description": "Internal Server Error\n\nPossible error codes:\n - UNEXPECTED_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable\n\nPossible error codes:\n - UNEXPECTED_ERROR: palm processing is temporarily unavailable. The request can be sent again later.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1767,7 +1847,7 @@
             }
           },
           "400": {
-            "description": "Bad request\n\nPossible error codes:\n - INVALID_REQUEST_BODY\n - INVALID_IMAGE\n - UNSUPPORTED_VERSION_TEMPLATE\n - CORRUPTED_TEMPLATE\n - INCOMPATIBLE_TEMPLATE",
+            "description": "Bad request\n\nPossible error codes:\n - INVALID_REQUEST_BODY\n - INVALID_IMAGE\n - CORRUPTED_TEMPLATE - `referenceFaceTemplate` is not a readable face template: corrupted, truncated, empty, or not a face template at all\n - INCOMPATIBLE_TEMPLATE - `referenceFaceTemplate` is a readable face template whose version differs from the templates this server creates: it was created with a different face template extraction speed accuracy mode or by a different IFace version\n - UNSUPPORTED_VERSION_TEMPLATE - IFace rejected the template format version as unsupported",
             "content": {
               "application/json": {
                 "schema": {
@@ -2246,7 +2326,7 @@
             }
           },
           "400": {
-            "description": "Bad request\n\nPossible error codes:\n - INVALID_REQUEST_BODY\n - INVALID_IMAGE\n - UNSUPPORTED_VERSION_TEMPLATE\n - CORRUPTED_TEMPLATE\n - INCOMPATIBLE_TEMPLATE",
+            "description": "Bad request\n\nPossible error codes:\n - INVALID_REQUEST_BODY\n - INVALID_IMAGE\n - CORRUPTED_TEMPLATE - `referenceFaceTemplate` is not a readable face template: corrupted, truncated, empty, or not a face template at all\n - INCOMPATIBLE_TEMPLATE - `referenceFaceTemplate` is a readable face template whose version differs from the templates this server creates: it was created with a different face template extraction speed accuracy mode or by a different IFace version\n - UNSUPPORTED_VERSION_TEMPLATE - IFace rejected the template format version as unsupported",
             "content": {
               "application/json": {
                 "schema": {
@@ -3664,7 +3744,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int32",
+              "exclusiveMinimum": 0,
+              "maximum": 1200
             }
           },
           {
@@ -3673,7 +3755,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int32",
+              "exclusiveMinimum": 0,
+              "maximum": 1200
             }
           }
         ],
@@ -3754,7 +3838,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int32",
+              "exclusiveMinimum": 0,
+              "maximum": 1200
             }
           },
           {
@@ -3763,7 +3849,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int32",
+              "exclusiveMinimum": 0,
+              "maximum": 1200
             }
           }
         ],
@@ -3773,7 +3861,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ImageCrop"
+                  "$ref": "#/components/schemas/RemovedBackgroundImageCrop"
                 }
               }
             }
@@ -3988,7 +4076,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int32",
+              "exclusiveMinimum": 0,
+              "maximum": 1200
             }
           },
           {
@@ -3997,7 +4087,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int32",
+              "exclusiveMinimum": 0,
+              "maximum": 1200
             }
           }
         ],
@@ -4086,7 +4178,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int32",
+              "exclusiveMinimum": 0,
+              "maximum": 1200
             }
           },
           {
@@ -4095,7 +4189,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int32",
+              "exclusiveMinimum": 0,
+              "maximum": 1200
             }
           }
         ],
@@ -4176,7 +4272,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int32",
+              "exclusiveMinimum": 0,
+              "maximum": 1200
             }
           },
           {
@@ -4185,7 +4283,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int32",
+              "exclusiveMinimum": 0,
+              "maximum": 1200
             }
           }
         ],
@@ -4266,7 +4366,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int32",
+              "exclusiveMinimum": 0,
+              "maximum": 1200
             }
           },
           {
@@ -4275,7 +4377,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int32",
+              "exclusiveMinimum": 0,
+              "maximum": 1200
             }
           }
         ],
@@ -4364,7 +4468,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int32",
+              "exclusiveMinimum": 0,
+              "maximum": 1200
             }
           },
           {
@@ -4373,7 +4479,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int32",
+              "exclusiveMinimum": 0,
+              "maximum": 1200
             }
           }
         ],
@@ -4534,7 +4642,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int32",
+              "exclusiveMinimum": 0,
+              "maximum": 1200
             }
           },
           {
@@ -4543,7 +4653,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int32",
+              "exclusiveMinimum": 0,
+              "maximum": 1200
             }
           }
         ],
@@ -4624,7 +4736,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int32",
+              "exclusiveMinimum": 0,
+              "maximum": 1200
             }
           },
           {
@@ -4633,7 +4747,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int32",
+              "exclusiveMinimum": 0,
+              "maximum": 1200
             }
           }
         ],
@@ -5358,6 +5474,10 @@
               {
                 "warning": "MISSING_TRUST_FACTOR_DATA",
                 "trustFactorName": "not_available_trust_factor_name"
+              },
+              {
+                "warning": "MULTIPLE_FACES_DETECTED",
+                "trustFactorName": "passive_liveness"
               }
             ],
             "items": {
@@ -5533,7 +5653,8 @@
             "enum": [
               "UNKNOWN_TRUST_FACTOR_DEFINITION",
               "DISABLED_TRUST_FACTOR_DEFINITION",
-              "MISSING_TRUST_FACTOR_DATA"
+              "MISSING_TRUST_FACTOR_DATA",
+              "MULTIPLE_FACES_DETECTED"
             ],
             "readOnly": true
           },
@@ -6125,7 +6246,7 @@
               "array",
               "null"
             ],
-            "description": "The list of the MRZ types",
+            "description": "The list of the MRZ types: `TD1`, `TD2`, `TD3`, `AAMVA`, `NON_STANDARD_DOUBLE_PAGE`, `NON_STANDARD_SINGLE_PAGE`; matched ignoring case.",
             "example": [
               "td1",
               "td2",
@@ -6301,6 +6422,22 @@
               }
             ],
             "readOnly": true
+          },
+          "portraitExpected": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether a document portrait is expected on this page: `true` when the template that classified the page places the portrait on it, or for a passport read without a template; `false` when that template has no portrait on this page. Absent when it is unknown (a page of a two-sided document read without a template) and on a page that is not classified.",
+            "readOnly": true
+          },
+          "faceFound": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether a face was found on this page: inside the portrait area when DIS crops it (the template marks one and the `DOCUMENT_PORTRAIT` source is on), anywhere on the page otherwise. Absent on a page that is not classified.",
+            "readOnly": true
           }
         },
         "readOnly": true
@@ -6396,7 +6533,7 @@
               "string",
               "null"
             ],
-            "description": "ICAO Machine Readable Travel Document (MRTD) Specification; `AAMVA` for US and Canadian driving licences and identification cards.",
+            "description": "ICAO Machine Readable Travel Document (MRTD) Specification; `AAMVA` for US and Canadian driving licences and identification cards. One of `TD1`, `TD2`, `TD3`, `AAMVA`, `NON_STANDARD_DOUBLE_PAGE`, `NON_STANDARD_SINGLE_PAGE`. The page upload returns it in uppercase, `GET /api/v1/customers/{id}` in lowercase (e.g. `td1`); compare it ignoring case.",
             "example": "TD1",
             "readOnly": true
           },
@@ -7508,6 +7645,20 @@
             ],
             "example": "INVALID_DATA",
             "readOnly": true
+          },
+          "warnings": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "The liveness evaluation warnings. \n Possible values:\n - `MULTIPLE_FACES_DETECTED` - at least one image captured for the evaluated liveness type contains more than one face. The score is not affected.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "MULTIPLE_FACES_DETECTED"
+              ]
+            },
+            "readOnly": true
           }
         },
         "readOnly": true
@@ -7642,6 +7793,20 @@
             "description": "Extended liveness score.",
             "maximum": 1,
             "minimum": 0,
+            "readOnly": true
+          },
+          "warnings": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "The warnings for this liveness resource. \n Possible values:\n - `MULTIPLE_FACES_DETECTED` - at least one image captured for this liveness resource contains more than one face. The score is not affected.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "MULTIPLE_FACES_DETECTED"
+              ]
+            },
             "readOnly": true
           }
         },
@@ -8201,6 +8366,45 @@
         },
         "readOnly": true
       },
+      "KeyTexts": {
+        "type": "object",
+        "description": "OCR confidence of the key texts that the document\u0027s template expects: documentNumber, dateOfBirth, dateOfExpiry, personalNumber, fullName, surname and givenNames. Unlike confidence, which is the median of all texts, it reports the weakest key text, so it is the value to threshold for a retake. Not present when the template expects none of the key texts, when no uploaded page was read with a template, or when the generic reader read one of the expected key texts (its fixed 1.0 is not a measured confidence).",
+        "properties": {
+          "confidence": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The lowest OCR confidence among the expected key texts that were read. A key text read on several pages counts with its highest confidence. Not present when no key text was read.",
+            "example": 0.62,
+            "maximum": 1,
+            "minimum": 0,
+            "readOnly": true
+          },
+          "lowestConfidenceText": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The key text with the lowest confidence. On a tie, the first in the order documentNumber, dateOfBirth, dateOfExpiry, personalNumber, fullName, surname, givenNames. Not present when no key text was read.",
+            "example": "documentNumber",
+            "readOnly": true
+          },
+          "missingTexts": {
+            "type": "array",
+            "description": "Expected key texts that OCR did not read: a key text is expected when the template that read an uploaded page annotates it on that page. They do not count in confidence.",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true
+          }
+        },
+        "readOnly": true,
+        "required": [
+          "missingTexts"
+        ]
+      },
       "MrzConsistency": {
         "type": "object",
         "description": "The visual zone text consistency with document MRZ",
@@ -8258,6 +8462,17 @@
               "type": "string"
             },
             "readOnly": true
+          },
+          "keyTexts": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/KeyTexts"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "readOnly": true
           }
         },
         "readOnly": true,
@@ -8283,7 +8498,7 @@
               "boolean",
               "null"
             ],
-            "description": "True if the submitted document was detected to be photographed from a screen",
+            "description": "True if the submitted document was detected to be photographed from a screen. False does not prove the photo shows the original document: some photos of a document shown on a screen are scored as genuine and reported as false.",
             "example": false,
             "readOnly": true
           },
@@ -8301,7 +8516,7 @@
               "boolean",
               "null"
             ],
-            "description": "True if the submitted document shows signs of Print Copy manipulation. This is an experimental feature released for now as a beta.",
+            "description": "True if the submitted document shows signs of Print Copy manipulation. This is an experimental feature released for now as a beta: false does not prove the photo shows the original document: some printed copies are scored as genuine and reported as false. A grayscale photo of an original document is usually reported as true.",
             "example": false,
             "readOnly": true
           }
@@ -9389,6 +9604,23 @@
           "data"
         ]
       },
+      "RemovedBackgroundImageCrop": {
+        "type": "object",
+        "description": "The face crop with removed background.",
+        "properties": {
+          "data": {
+            "type": "string",
+            "format": "byte",
+            "description": "Base64 encoded image in PNG format with 8-bit RGB color components",
+            "example": "aW1hZ2UK",
+            "readOnly": true
+          }
+        },
+        "readOnly": true,
+        "required": [
+          "data"
+        ]
+      },
       "CropCoordinatesResponse": {
         "type": "object",
         "properties": {
@@ -9835,6 +10067,30 @@
           "links": {
             "$ref": "#/components/schemas/CustomerDocumentLinks",
             "readOnly": true
+          },
+          "pages": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CustomerDocumentPage"
+            },
+            "description": "Whether a document portrait is expected and whether a face was found, for the classified pages of the document DIS chose: its front page, or its back page when there is no front, and the opposite page when DIS classified it as the same document. Keyed by page type like `pageTypes`: `front`, `back`, and `unknown` for a page whose side DIS could not tell, which is listed only when there is neither a front nor a back page. Left out when no page of the document is classified. `portraitExpected` reflects the template gallery at the time of this read.",
+            "readOnly": true
+          },
+          "portraitPageType": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The page type of the document that carries the document portrait, by the template that classified the document, whichever pages were uploaded. Possible values: `front`, `back`. Absent when that template has no portrait, and when the document was read without a template, except a passport read without a template, which reports `front`. Reflects the template gallery at the time of this read.",
+            "enum": [
+              "front",
+              "back"
+            ],
+            "example": "back",
+            "readOnly": true
           }
         },
         "readOnly": true,
@@ -9904,6 +10160,27 @@
           }
         },
         "readOnly": true
+      },
+      "CustomerDocumentPage": {
+        "type": "object",
+        "properties": {
+          "portraitExpected": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether a document portrait is expected on this page: `true` when the template that classified the page places the portrait on it, or for a passport read without a template; `false` when that template has no portrait on this page. Absent when it is unknown (a page of a two-sided document read without a template).",
+            "readOnly": true
+          },
+          "faceFound": {
+            "type": "boolean",
+            "description": "Whether a face was found on the page: inside the portrait area when DIS crops it (the template marks one and the `DOCUMENT_PORTRAIT` source is on), anywhere on the page otherwise.",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "faceFound"
+        ]
       },
       "GetCustomerResponse": {
         "type": "object",
